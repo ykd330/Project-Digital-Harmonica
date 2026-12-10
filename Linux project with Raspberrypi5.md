@@ -88,3 +88,12 @@ static const uint16_t scale_hz[NOTE_COUNT] = {
 
 -> 구현해야할 기능 3
 -> 
+
+스레드 1 : 초음파 센서
+
+스레드 2 : 버저 제어
+
+스레드 3 : 키 제어
+
+스레드 4 : EXT_BUS 제어
+
