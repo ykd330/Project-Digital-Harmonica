@@ -94,6 +94,33 @@ static const uint16_t scale_hz[NOTE_COUNT] = {
 스레드 2 : 버저 제어
 
 스레드 3 : 키 제어
+1. 음악 재생 중일 때 버튼 누르면 즉시 종료
+2. 게임 진행 중 버튼 누르면 즉시 종료
+3. 
+스레드 4 : LED 제어
 
-스레드 4 : EXT_BUS 제어
+
+LED
+static void led_init(void)
+{
+	int i;
+	for(i = 1; i <= LED_GPIO_PINS[0]; i++){
+		iowrite32((0x1 << LED_GPIO_PINS[i]), (void *)(rio_base + RIO_CLR_OUT));
+		iowrite32((0x1 << LED_GPIO_PINS[i]), (void *)(rio_base + RIO_SET_OE));
+		iowrite32((ioread32((void *)(io_base + IO_GPIOn_CTRL(LED_GPIO_PINS[i]))) & ~((0xf << 12) | (0x1f << 0))) | (0x5 << 0), (void *)(io_base + IO_GPIOn_CTRL(LED_GPIO_PINS[i])));
+		iowrite32((ioread32((void *)(pads_base + PADS_GPIOn(LED_GPIO_PINS[i]))) & ~(0x1 << 7)) | (0x1 << 6), (void *)(pads_base + PADS_GPIOn(LED_GPIO_PINS[i])));
+	}
+}
+
+static void led_on(int pin)
+{
+	if((pin < 15) && (pin > 0))
+		iowrite32((0x1 << LED_GPIO_PINS[pin]), (void *)(rio_base + RIO_SET_OUT));
+}
+
+static void led_off(int pin)
+{
+	if((pin < 15) && (pin > 0))
+		iowrite32((0x1 << LED_GPIO_PINS[pin]), (void *)(rio_base + RIO_CLR_OUT));
+}
 
