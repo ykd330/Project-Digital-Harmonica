@@ -21,11 +21,11 @@
 
 ## $$\text{각 변수 및 함수 정의}$$
 
-$$\text{소스 파일 이름}$$
+$\textbf{소스 파일 이름}$
 1. User application : myapp.c
 2. Module : dev.c 
 
-$$\text{음계 구현을 위한 매핑}$$
+$\textbf{음계 구현을 위한 매핑}$
 ```c
 /* 소스 코드 포함 X */
 typedef struct {
@@ -45,7 +45,7 @@ static const note_freq_t c4_to_b5_notes[] = {
 };
 ```
 
-$$\text{Thread}$$
+$\textbf{Thread}$
 |스레드 번호|이름|역할|
 |:-:|---|---|
 |1|KeyThr|Key제어|
@@ -53,14 +53,15 @@ $$\text{Thread}$$
 |3|BuzThr|버저 제어|
 |4|SenThr|센서 측정|
 
-$$\text{GPIO Mapping}$$
+$\textbf{GPIO Mapping}$
+
 const static char LED_GPIO_PINS[] = {
 	14, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 };
 
 
 ---
-## $$\text{목표}$$
+## $$\textbf{목표}$$
 
 ### 공통 사항
 * 거리 측정 Sampling Period : 50ms
@@ -71,25 +72,20 @@ const static char LED_GPIO_PINS[] = {
   * Key를 2초 이상 유지 시 Signal을 보내 강제로 myapp 프로세스를 종료한다.
     * 보내는 signal은 SIGKILL(9)
 
-### $$\text{1. 버저를 이용한 노래 재생}$$
-$$\text{버저를 이용한 노래 재생은 다음과 같은 방식으로 구현한다.}$$
+### $$\textbf{버저를 이용한 노래 재생}$$
+
+$\textbf{버저를 이용한 노래 재생은 다음과 같은 방식으로 구현한다.}$
+
 ```bash
+# 명령어
 $ ./myapp { CMD1 } { CMD2 } { CMD3 }
 ```
+#### 노래 재생 명령어 목록
 > $CMD$ 
 > |CMD1|CMD2|CMD3|의미|
 > |:-:|:-:|:-:|:-:|
 > |MUSIC|LIST|-|연주 가능한 음악 목록 출력|
 > |MUSIC|{MUSIC NAME}|{PLAY TIME}|{MUSIC NAME}노래를 {PLAY TIME}만큼 재생|
-
-> 악보 구조체
-> ```c
-> typedef struct {
->     uint16_t freq_hz;
->     uint16_t duration_ms;
->     uint16_t gap_ms;
-> } buzzer_note_t;
-> ```
 
 <details>
     <summary> 노래 목록 구조체 정의 </summary>
@@ -108,6 +104,19 @@ $ ./myapp { CMD1 } { CMD2 } { CMD3 }
 >     { "Classic Kids Medley",song_medley_classic_kids,SONG_MEDLEY_CLASSIC_KIDS_LEN },
 >     { "Korean Kids Medley", song_medley_korean_kids, SONG_MEDLEY_KIDS_LEN },
 > };
+> ```
+</details>
+
+<details>
+    <summary> 노래 구조체 정의 </summary>
+
+> 악보 구조체
+> ```c
+> typedef struct {
+>     uint16_t freq_hz;
+>     uint16_t duration_ms;
+>     uint16_t gap_ms;
+> } buzzer_note_t;
 > ```
 </details>
 
@@ -317,12 +326,12 @@ static const buzzer_note_t song_medley_korean_kids[] = {
 ```
 </details>
 
-
-
 ---
 
-### $$\text{2. 버저를 이용한 연주}$$
-$$\text{버저를 이용한 연주는 다음과 같은 방식으로 구현한다.}$$
+### $\textbf{2. 버저를 이용한 연주}$
+
+$\textbf{버저를 이용한 연주는 다음과 같은 방식으로 구현한다.}$
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -371,8 +380,8 @@ sequenceDiagram
 * 거리 계산 : 343( 공기 중 음파의 속력 ) x { 음파 출발 시간{Start Time} - 음파 도착 시간{Last Time} / 2 }
 * 판정 간격 : $4cm$( 중앙 기준 $\plusmn2cm$ )
 
-### $$\text{3. DDR GAME}$$
-$$\text{DDR GAME은 다음과 같은 방식으로 구현한다.}$$
+### $\textbf{3. DDR GAME}$
+$\textbf{DDR GAME은 다음과 같은 방식으로 구현한다.}$
 > 버저로 재생되는 음에 맞는 거리를 사용자가 찾도록 한다.<br>
 > -> ./appdata DDR {time}을 입력 시 DDR 게임이 실행된다. time은 제한 시간<br>
 > -> -> DDR 게임 시작 시 terminal에 거리를 측정하기 위한 텍스트가 표시되고 기준 거리를 만족한 채 2초를 유지하면 게임을 시작할 수 있다.<br>
