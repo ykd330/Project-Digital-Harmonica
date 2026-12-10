@@ -16,6 +16,10 @@
 > -> ./appdata {MUSIC NAME} {percent}를 입력하면 percent만큼 노래가 연주된다. - 배열 저장 시 0번에 배열의 크기를 저장해둠.
 > -> -> 노래 연주하는 동안 EXT_BUS를 통해 진행 상황을 LED로 표시한다.
 > 사용할 버저 음계
+
+-> 구현해야 할 기능 1. MUSIC
+-> MUSIC LIST 입력 시 list 출력
+->
 ```c
 typedef struct {
     const char *name;
