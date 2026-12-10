@@ -108,9 +108,8 @@ $ ./myapp { CMD1 } { CMD2 } { CMD3 }
 </details>
 
 <details>
-    <summary> 노래 구조체 정의 </summary>
+    <summary> 악보 구조체 정의 </summary>
 
-> 악보 구조체
 > ```c
 > typedef struct {
 >     uint16_t freq_hz;
