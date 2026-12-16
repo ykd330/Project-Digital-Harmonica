@@ -13,16 +13,15 @@
 ## 2. 시스템 구성
 
 ### 시스템 흐름도
-
-시스템 흐름도
 <details>
+    <summary>시스템 흐름도</summary> 
 
 ```mermaid
 flowchart TB
     subgraph HW["하드웨어 (Raspberry Pi / RP1)"]
         HCSR["HC-SR04 초음파 센서\n(TRIG GPIO 27 / ECHO GPIO 20)"]
         KEYHW["버튼 스위치\n(TRIGGER GPIO 21 / MAIN GPIO 19)"]
-        LEDHW["LED 어레이\n(GPIO 3~16)"]
+        LEDHW["LED \n(GPIO 3~16)"]
         BUZZHW["부저\n(PWM 디바이스)"]
         DISK["SongList.txt\n(비휘발성 저장소)"]
     end
