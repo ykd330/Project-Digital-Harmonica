@@ -17,6 +17,7 @@
 시스템 흐름도
 <details>
 
+```mermaid
 flowchart TB
     subgraph HW["하드웨어 (Raspberry Pi / RP1)"]
         HCSR["HC-SR04 초음파 센서\n(TRIG GPIO 27 / ECHO GPIO 20)"]
